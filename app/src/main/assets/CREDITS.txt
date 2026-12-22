@@ -1,0 +1,18 @@
+ASCII Eye for Android
+
+Jesse C. Hale (JesseCHale) designed and developed the original All-Seeing ASCII Eye, 2026.
+https://github.com/JesseCHale/HaleHound-All-Seeing-Eye/blob/4ccf95bd4c88659ae118f83b9981c430d1e2b509/index.html
+
+Independent Android adaptation by dcatlin7921.
+https://github.com/dcatlin7921/ascii-eye
+
+The original code and this Android adaptation are distributed under the MIT License. LICENSE.txt preserves Jesse C. Hale’s original copyright and permission notice.
+https://github.com/JesseCHale/HaleHound-All-Seeing-Eye/blob/4ccf95bd4c88659ae118f83b9981c430d1e2b509/LICENSE
+
+The Android renderer builds on ASCII Spruce for Android by dcatlin7921.
+https://github.com/dcatlin7921/ascii-spruce
+
+The original HaleHound™ name and branding belong to Jesse C. Hale. This independent adaptation is not an official release by the original author.
+https://github.com/JesseCHale/HaleHound-All-Seeing-Eye/blob/4ccf95bd4c88659ae118f83b9981c430d1e2b509/TRADEMARK.md
+
+Third-party libraries retain their own licenses. See THIRD_PARTY_NOTICES.txt and Apache-2.0.txt.

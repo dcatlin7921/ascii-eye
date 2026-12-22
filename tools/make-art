@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+classes=app/build/art
+src=app/src/main/java/com/dave/asciieye
+res=app/src/main/res
+mkdir -p "$classes"
+javac -d "$classes" "$src"/{Anatomy,EyeArt,Scene,Frame}.java tools/Art.java
+java -Djava.awt.headless=true -cp "$classes" com.dave.asciieye.Art "$res/drawable-nodpi/eye_preview.png" 648 1000 2 0 96 24
+# Convert the adaptive icon's paths to standard density launcher artwork.
+{
+  echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 84 84" width="432" height="432">'
+  echo '<rect x="12" y="12" width="84" height="84" rx="20" fill="#0C090B"/>'
+  sed -n 's/android:fillColor=/fill=/g;s/android:pathData=/d=/g;/<path /p' "$res/drawable/eye.xml"
+  echo '</svg>'
+} > "$classes/eye.svg"
+for entry in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+  dir="$res/mipmap-${entry%:*}"
+  mkdir -p "$dir"
+  convert -background none "$classes/eye.svg" -resize "${entry#*:}" -strip "$dir/ic_launcher.png"
+done
